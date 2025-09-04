@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Attendance Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .interface {
+            display: none;
+        }
+        .interface.active {
+            display: block;
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-shadow {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .student-row:hover {
+            background: linear-gradient(90deg, #f8fafc 0%, #e2e8f0 100%);
+            transform: translateX(4px);
+            transition: all 0.2s ease;
+        }
+        .percentage-card {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+        .percentage-card.absent {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+    </style>
+</head>
+<body class="min-h-screen gradient-bg">
+    <!-- Interface 1: Faculty Details -->
+    <div id="interface1" class="interface active">
+        <div class="min-h-screen flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl card-shadow p-8 w-full max-w-2xl fade-in">
+                <div class="text-center mb-8">
+                    <h1 class="text-4xl font-bold text-gray-800 mb-2">Attendance Portal</h1>
+                    <p class="text-gray-600">Faculty Login & Class Selection</p>
+                </div>
+                
+                <form id="facultyForm" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Branch</label>
+                            <select id="branch" required class="w-full p-3 border-2 border-gray-200 rounded-lg focus:border-blue-500 focus:outline-none transition-colors">
+                                <option value="">Select Branch</option>
+                                <option value="CSE">Computer Science Engineering (CSE)</option>
+                                <option value="CSE(DS)">CSE - Data Science</option>
+                                <option value="AIML">Artificial Intelligence & ML</option>
+                                <option value="ECE">Electronics & Communication</option>
+                                <option value="EEE">Electrical & Electronics</option>
+                                <option value="MECH">Mechanical Engineering</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Year</label>
+                            <select id="year" required class="w-full p-3 border-2 border-gray-200 rounded-lg focus:border-blue-500 focus:outline-none transition-colors">
+                                <option value="">Select Year</option>
+                                <option value="1">1st Year</option>
+                                <option value="2">2nd Year</option>
+                                <option value="3">3rd Year</option>
+                                <option value="4">4th Year</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Date</label>
+                            <input type="date" id="date" required class="w-full p-3 border-2 border-gray-200 rounded-lg focus:border-blue-500 focus:outline-none transition-colors">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Period</label>
+                            <select id="period" required class="w-full p-3 border-2 border-gray-200 rounded-lg focus:border-blue-500 focus:outline-none transition-colors">
+                                <option value="">Select Period</option>
+                                <option value="1">Period 1 (9:00-9:55)</option>
+                                <option value="2">Period 2 (9:55-10:50)</option>
+                                <option value="3">Period 3 (11:10-12:05)</option>
+                                <option value="4">Period 4 (12:05-1:00)</option>
+                                <option value="5">Period 5 (2:00-2:55)</option>
+                                <option value="6">Period 6 (2:55-3:50)</option>
+                                <option value="7">Period 7 (3:50-4:45)</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Number of Periods</label>
+                            <select id="numPeriods" required class="w-full p-3 border-2 border-gray-200 rounded-lg focus:border-blue-500 focus:outline-none transition-colors">
+                                <option value="">Select Duration</option>
+                                <option value="1">1 Period</option>
+                                <option value="2">2 Periods</option>
+                                <option value="3">3 Periods</option>
+                                <option value="4">4 Periods</option>
+                                <option value="5">5 Periods</option>
+                                <option value="6">6 Periods</option>
+                                <option value="7">7 Periods</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center pt-4">
+                        <button type="submit" class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-3 rounded-lg font-semibold hover:from-blue-700 hover:to-purple-700 transform hover:scale-105 transition-all duration-200 shadow-lg">
+                            Enter Attendance →
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interface 2: Attendance Entry -->
+    <div id="interface2" class="interface">
+        <div class="min-h-screen p-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="bg-white rounded-2xl card-shadow p-6 mb-6 fade-in">
+                    <div class="flex justify-between items-center mb-6">
+                        <div>
+                            <h2 class="text-3xl font-bold text-gray-800">Mark Attendance</h2>
+                            <p id="classInfo" class="text-gray-600 mt-1"></p>
+                        </div>
+                        <div class="flex gap-4">
+                            <button id="markAllPresent" class="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 transition-colors">
+                                Mark All Present
+                            </button>
+                            <button id="markAllAbsent" class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition-colors">
+                                Mark All Absent
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-50 rounded-lg p-4 mb-6">
+                        <div class="grid grid-cols-3 gap-4 text-center">
+                            <div class="bg-white p-3 rounded-lg">
+                                <div class="text-2xl font-bold text-gray-800" id="totalStudents">50</div>
+                                <div class="text-sm text-gray-600">Total Students</div>
+                            </div>
+                            <div class="bg-green-100 p-3 rounded-lg">
+                                <div class="text-2xl font-bold text-green-600" id="presentCount">0</div>
+                                <div class="text-sm text-gray-600">Present</div>
+                            </div>
+                            <div class="bg-red-100 p-3 rounded-lg">
+                                <div class="text-2xl font-bold text-red-600" id="absentCount">0</div>
+                                <div class="text-sm text-gray-600">Absent</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-2 max-h-96 overflow-y-auto" id="studentList">
+                        <!-- Students will be populated here -->
+                    </div>
+                    
+                    <div class="text-center mt-6">
+                        <button id="submitAttendance" class="bg-gradient-to-r from-green-600 to-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:from-green-700 hover:to-blue-700 transform hover:scale-105 transition-all duration-200 shadow-lg">
+                            Submit Attendance →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interface 3: Results -->
+    <div id="interface3" class="interface">
+        <div class="min-h-screen flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl card-shadow p-8 w-full max-w-2xl fade-in">
+                <div class="text-center mb-8">
+                    <h2 class="text-4xl font-bold text-gray-800 mb-2">Attendance Summary</h2>
+                    <p id="summaryInfo" class="text-gray-600"></p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <div class="percentage-card rounded-2xl p-6 text-center">
+                        <div class="text-4xl font-bold mb-2" id="presentPercentage">0%</div>
+                        <div class="text-lg opacity-90">Present</div>
+                        <div class="text-sm opacity-75 mt-1" id="presentDetails"></div>
+                    </div>
+                    
+                    <div class="percentage-card absent rounded-2xl p-6 text-center">
+                        <div class="text-4xl font-bold mb-2" id="absentPercentage">0%</div>
+                        <div class="text-lg opacity-90">Absent</div>
+                        <div class="text-sm opacity-75 mt-1" id="absentDetails"></div>
+                    </div>
+                </div>
+                
+                <div class="text-center">
+                    <button id="closeButton" class="bg-gradient-to-r from-gray-600 to-gray-800 text-white px-8 py-3 rounded-lg font-semibold hover:from-gray-700 hover:to-gray-900 transform hover:scale-105 transition-all duration-200 shadow-lg">
+                        ← Back to Home
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample student data
+        const sampleStudents = [
+            { rollNo: "21CS001", name: "Aadhya Sharma" },
+            { rollNo: "21CS002", name: "Abhishek Kumar" },
+            { rollNo: "21CS003", name: "Aditi Patel" },
+            { rollNo: "21CS004", name: "Akash Singh" },
+            { rollNo: "21CS005", name: "Ananya Gupta" },
+            { rollNo: "21CS006", name: "Arjun Reddy" },
+            { rollNo: "21CS007", name: "Deepika Rao" },
+            { rollNo: "21CS008", name: "Harsh Agarwal" },
+            { rollNo: "21CS009", name: "Ishita Jain" },
+            { rollNo: "21CS010", name: "Karan Mehta" },
+            { rollNo: "21CS011", name: "Kavya Nair" },
+            { rollNo: "21CS012", name: "Laksh Verma" },
+            { rollNo: "21CS013", name: "Meera Chandra" },
+            { rollNo: "21CS014", name: "Nikhil Shah" },
+            { rollNo: "21CS015", name: "Pooja Kumari" },
+            { rollNo: "21CS016", name: "Rahul Mishra" },
+            { rollNo: "21CS017", name: "Rhea Kapoor" },
+            { rollNo: "21CS018", name: "Rohan Das" },
+            { rollNo: "21CS019", name: "Sakshi Tiwari" },
+            { rollNo: "21CS020", name: "Siddharth Joshi" },
+            { rollNo: "21CS021", name: "Sneha Pillai" },
+            { rollNo: "21CS022", name: "Tanvi Sood" },
+            { rollNo: "21CS023", name: "Uday Prakash" },
+            { rollNo: "21CS024", name: "Varun Bansal" },
+            { rollNo: "21CS025", name: "Yash Khanna" },
+            { rollNo: "21CS026", name: "Zara Khan" },
+            { rollNo: "21CS027", name: "Aditya Ranjan" },
+            { rollNo: "21CS028", name: "Bhavana Iyer" },
+            { rollNo: "21CS029", name: "Chetan Goel" },
+            { rollNo: "21CS030", name: "Divya Malhotra" },
+            { rollNo: "21CS031", name: "Eshan Bhatt" },
+            { rollNo: "21CS032", name: "Fatima Ali" },
+            { rollNo: "21CS033", name: "Gaurav Saxena" },
+            { rollNo: "21CS034", name: "Hema Yadav" },
+            { rollNo: "21CS035", name: "Ivan Fernandes" },
+            { rollNo: "21CS036", name: "Jiya Arora" },
+            { rollNo: "21CS037", name: "Kiran Shetty" },
+            { rollNo: "21CS038", name: "Lavanya Bhat" },
+            { rollNo: "21CS039", name: "Mohit Pandey" },
+            { rollNo: "21CS040", name: "Nisha Chopra" },
+            { rollNo: "21CS041", name: "Om Prakash" },
+            { rollNo: "21CS042", name: "Priya Desai" },
+            { rollNo: "21CS043", name: "Quincy D'souza" },
+            { rollNo: "21CS044", name: "Ravi Krishnan" },
+            { rollNo: "21CS045", name: "Shruti Ahluwalia" },
+            { rollNo: "21CS046", name: "Tarun Bajaj" },
+            { rollNo: "21CS047", name: "Urmila Devi" },
+            { rollNo: "21CS048", name: "Vikram Singh" },
+            { rollNo: "21CS049", name: "Waris Ahmed" },
+            { rollNo: "21CS050", name: "Xenia Thomas" }
+        ];
+
+        let attendanceData = {};
+        let classDetails = {};
+
+        // Set today's date as default
+        document.getElementById('date').valueAsDate = new Date();
+
+        // Interface switching functions
+        function showInterface(interfaceId) {
+            document.querySelectorAll('.interface').forEach(int => {
+                int.classList.remove('active');
+            });
+            document.getElementById(interfaceId).classList.add('active');
+        }
+
+        // Form submission for Interface 1
+        document.getElementById('facultyForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            classDetails = {
+                branch: document.getElementById('branch').value,
+                year: document.getElementById('year').value,
+                date: document.getElementById('date').value,
+                period: document.getElementById('period').value,
+                numPeriods: document.getElementById('numPeriods').value
+            };
+            
+            document.getElementById('classInfo').textContent = 
+                `${classDetails.branch} - Year ${classDetails.year} | ${classDetails.date} | Period ${classDetails.period} (${classDetails.numPeriods} periods)`;
+            
+            generateStudentList();
+            showInterface('interface2');
+        });
+
+        function generateStudentList() {
+            const studentList = document.getElementById('studentList');
+            studentList.innerHTML = '';
+            
+            sampleStudents.forEach((student, index) => {
+                const studentRow = document.createElement('div');
+                studentRow.className = 'student-row bg-white border border-gray-200 rounded-lg p-4 flex items-center justify-between hover:shadow-md transition-all duration-200';
+                
+                studentRow.innerHTML = `
+                    <div class="flex items-center space-x-4">
+                        <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center font-bold text-blue-600">
+                            ${index + 1}
+                        </div>
+                        <div>
+                            <div class="font-semibold text-gray-800">${student.name}</div>
+                            <div class="text-sm text-gray-500">${student.rollNo}</div>
+                        </div>
+                    </div>
+                    <div class="flex space-x-4">
+                        <label class="inline-flex items-center cursor-pointer">
+                            <input type="radio" name="attendance_${index}" value="present" 
+                                   onchange="updateAttendanceCount()" 
+                                   class="w-4 h-4 text-green-600 bg-gray-100 border-gray-300 focus:ring-green-500 focus:ring-2">
+                            <span class="ml-2 text-sm font-medium text-green-600">Present</span>
+                        </label>
+                        <label class="inline-flex items-center cursor-pointer">
+                            <input type="radio" name="attendance_${index}" value="absent" 
+                                   onchange="updateAttendanceCount()" 
+                                   class="w-4 h-4 text-red-600 bg-gray-100 border-gray-300 focus:ring-red-500 focus:ring-2">
+                            <span class="ml-2 text-sm font-medium text-red-600">Absent</span>
+                        </label>
+                    </div>
+                `;
+                
+                studentList.appendChild(studentRow);
+            });
+        }
+
+        function updateAttendanceCount() {
+            let presentCount = 0;
+            let absentCount = 0;
+            
+            for (let i = 0; i < sampleStudents.length; i++) {
+                const presentRadio = document.querySelector(`input[name="attendance_${i}"][value="present"]`);
+                const absentRadio = document.querySelector(`input[name="attendance_${i}"][value="absent"]`);
+                
+                if (presentRadio && presentRadio.checked) presentCount++;
+                if (absentRadio && absentRadio.checked) absentCount++;
+            }
+            
+            document.getElementById('presentCount').textContent = presentCount;
+            document.getElementById('absentCount').textContent = absentCount;
+        }
+
+        // Mark all present
+        document.getElementById('markAllPresent').addEventListener('click', function() {
+            for (let i = 0; i < sampleStudents.length; i++) {
+                const presentRadio = document.querySelector(`input[name="attendance_${i}"][value="present"]`);
+                if (presentRadio) {
+                    presentRadio.checked = true;
+                }
+            }
+            updateAttendanceCount();
+        });
+
+        // Mark all absent
+        document.getElementById('markAllAbsent').addEventListener('click', function() {
+            for (let i = 0; i < sampleStudents.length; i++) {
+                const absentRadio = document.querySelector(`input[name="attendance_${i}"][value="absent"]`);
+                if (absentRadio) {
+                    absentRadio.checked = true;
+                }
+            }
+            updateAttendanceCount();
+        });
+
+        // Submit attendance
+        document.getElementById('submitAttendance').addEventListener('click', function() {
+            let presentCount = 0;
+            let absentCount = 0;
+            
+            // Collect attendance data
+            for (let i = 0; i < sampleStudents.length; i++) {
+                const presentRadio = document.querySelector(`input[name="attendance_${i}"][value="present"]`);
+                const absentRadio = document.querySelector(`input[name="attendance_${i}"][value="absent"]`);
+                
+                if (presentRadio && presentRadio.checked) {
+                    attendanceData[sampleStudents[i].rollNo] = 'present';
+                    presentCount++;
+                } else if (absentRadio && absentRadio.checked) {
+                    attendanceData[sampleStudents[i].rollNo] = 'absent';
+                    absentCount++;
+                } else {
+                    // If neither selected, mark as absent
+                    attendanceData[sampleStudents[i].rollNo] = 'absent';
+                    absentCount++;
+                }
+            }
+            
+            // Calculate percentages
+            const totalStudents = sampleStudents.length;
+            const presentPercentage = ((presentCount / totalStudents) * 100).toFixed(1);
+            const absentPercentage = ((absentCount / totalStudents) * 100).toFixed(1);
+            
+            // Update interface 3
+            document.getElementById('summaryInfo').textContent = 
+                `${classDetails.branch} - Year ${classDetails.year} | ${classDetails.date}`;
+            document.getElementById('presentPercentage').textContent = `${presentPercentage}%`;
+            document.getElementById('absentPercentage').textContent = `${absentPercentage}%`;
+            document.getElementById('presentDetails').textContent = `${presentCount} students present`;
+            document.getElementById('absentDetails').textContent = `${absentCount} students absent`;
+            
+            showInterface('interface3');
+        });
+
+        // Close button
+        document.getElementById('closeButton').addEventListener('click', function() {
+            // Reset form
+            document.getElementById('facultyForm').reset();
+            document.getElementById('date').valueAsDate = new Date();
+            attendanceData = {};
+            classDetails = {};
+            
+            showInterface('interface1');
+        });
+    </script>
+</body>
+</html>
